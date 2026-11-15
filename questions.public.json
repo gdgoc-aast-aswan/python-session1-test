@@ -1,0 +1,432 @@
+{
+  "exam": {
+    "title": "Python From Zero - Session 1 Exam",
+    "event": "GDGoC AAST Aswan - Data Science",
+    "pointsPerQuestion": 1,
+    "totalPoints": 20
+  },
+  "mcq": [
+    {
+      "id": 1,
+      "topic": "Trace: input() and type conversion",
+      "question": "Assume the user types 5. What is printed?",
+      "code": "number = input(\"Type a number: \")\nprint(number + number)",
+      "optionsAreCode": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "55"
+        },
+        {
+          "key": "C",
+          "text": "5.0"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "Choose the code: Variables",
+      "question": "You want to create a variable called age with the value 20, then print it. Which code is correct?",
+      "code": "",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "age == 20\nprint(age)"
+        },
+        {
+          "key": "B",
+          "text": "print(age = 20)"
+        },
+        {
+          "key": "C",
+          "text": "age = \"20\"\nprint(age + \"20\")"
+        },
+        {
+          "key": "D",
+          "text": "age = 20\nprint(age)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "Trace: Data types",
+      "question": "What is the output of this code?",
+      "code": "age = 20\nprice = 7.5\nprint(type(age))\nprint(type(price))",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "<class 'int'>\n<class 'float'>"
+        },
+        {
+          "key": "B",
+          "text": "<class 'float'>\n<class 'int'>"
+        },
+        {
+          "key": "C",
+          "text": "20\n7.5"
+        },
+        {
+          "key": "D",
+          "text": "<class 'str'>\n<class 'str'>"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "topic": "Trace: Operators // and %",
+      "question": "What is the output of this code?",
+      "code": "number = 7\nprint(number // 2)\nprint(number % 2)",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "3.5\n1"
+        },
+        {
+          "key": "B",
+          "text": "3\n3"
+        },
+        {
+          "key": "C",
+          "text": "3\n1"
+        },
+        {
+          "key": "D",
+          "text": "1\n3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "topic": "Trace: Sets",
+      "question": "What is the output of this code?",
+      "code": "numbers = {1, 2, 2, 3, 3, 3}\nprint(len(numbers))",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "topic": "Trace: Strings - slicing",
+      "question": "What is the output of this code?",
+      "code": "word = \"Python\"\nprint(word[1:4])",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pyth"
+        },
+        {
+          "key": "B",
+          "text": "Pytho"
+        },
+        {
+          "key": "C",
+          "text": "tho"
+        },
+        {
+          "key": "D",
+          "text": "yth"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "topic": "Choose the code: Strings - methods",
+      "question": "You have this variable:\nname = \" ahmed \"\nYou want to remove the spaces from both sides and make the first letter a capital. Which code does this?",
+      "code": "",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "print(name.strip().title())"
+        },
+        {
+          "key": "B",
+          "text": "print(name.upper().strip())"
+        },
+        {
+          "key": "C",
+          "text": "print(name.title())"
+        },
+        {
+          "key": "D",
+          "text": "print(name.lower().strip())"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "topic": "Trace: if/elif/else",
+      "question": "What is the output of this code?",
+      "code": "score = 85\nif score >= 90:\n    print(\"Excellent\")\nelif score >= 70:\n    print(\"Good\")\nelse:\n    print(\"Try again\")",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "Excellent\nGood"
+        },
+        {
+          "key": "B",
+          "text": "Try again"
+        },
+        {
+          "key": "C",
+          "text": "Good"
+        },
+        {
+          "key": "D",
+          "text": "Excellent"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "topic": "Choose the code: Lists",
+      "question": "You have this list:\nfruits = [\"apple\", \"banana\"]\nYou want to add \"orange\" to the END of the list. Which code is correct?",
+      "code": "",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "fruits.insert(0, \"orange\")"
+        },
+        {
+          "key": "B",
+          "text": "fruits.append(\"orange\")"
+        },
+        {
+          "key": "C",
+          "text": "fruits + [\"orange\"]"
+        },
+        {
+          "key": "D",
+          "text": "fruits.remove(\"banana\")"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "topic": "Trace: Dictionaries",
+      "question": "What is the output of this code?",
+      "code": "prices = {\"apple\": 10, \"banana\": 5, \"orange\": 8}\nprint(prices[\"banana\"])\nprices[\"apple\"] = 12\nprint(prices[\"apple\"])",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "5\n12"
+        },
+        {
+          "key": "B",
+          "text": "10\n12"
+        },
+        {
+          "key": "C",
+          "text": "5\n10"
+        },
+        {
+          "key": "D",
+          "text": "banana\napple"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "topic": "Choose the code: Loops with if",
+      "question": "You want to calculate the sum of all even numbers from 1 to 10 and print the result. Which code is correct?",
+      "code": "",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "total = 0\nfor i in range(1, 10):\n    if i % 2 == 0:\n        total = i\nprint(total)"
+        },
+        {
+          "key": "B",
+          "text": "total = 0\nfor i in range(1, 11):\n    if i % 2 == 1:\n        total += i\nprint(total)"
+        },
+        {
+          "key": "C",
+          "text": "total = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        total = i\nprint(total)"
+        },
+        {
+          "key": "D",
+          "text": "total = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        total += i\nprint(total)"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "topic": "Choose the code: Functions with return",
+      "question": "You want a function is_adult(age) that returns True if the age is 18 or more, and False otherwise. Which code is correct?",
+      "code": "",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "def is_adult(age):\n    print(age >= 18)"
+        },
+        {
+          "key": "B",
+          "text": "def is_adult(age):\n    return age > 18"
+        },
+        {
+          "key": "C",
+          "text": "def is_adult(age):\n    return age >= 18"
+        },
+        {
+          "key": "D",
+          "text": "def is_adult(age):\n    return age == 18"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "topic": "Trace: Loops with break and continue",
+      "question": "What is the output of this code?",
+      "code": "for i in range(1, 8):\n    if i == 5:\n        break\n    if i % 2 == 0:\n        continue\n    print(i)",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "1\n2\n3\n4"
+        },
+        {
+          "key": "B",
+          "text": "1\n3"
+        },
+        {
+          "key": "C",
+          "text": "1\n3\n5\n7"
+        },
+        {
+          "key": "D",
+          "text": "2\n4"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "topic": "Trace: A function that uses another function",
+      "question": "What is the output of this code?",
+      "code": "def square(n):\n    return n * n\n\ndef sum_of_squares(a, b):\n    return square(a) + square(b)\n\nprint(sum_of_squares(3, 4))",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "25"
+        },
+        {
+          "key": "B",
+          "text": "49"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "12"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "topic": "Trace: Function with a loop and a condition",
+      "question": "What is the output of this code?",
+      "code": "def count_vowels(text):\n    count = 0\n    for letter in text.lower():\n        if letter in \"aeiou\":\n            count += 1\n    return count\n\nprint(count_vowels(\"Programming\"))",
+      "optionsAreCode": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "11"
+        }
+      ]
+    }
+  ],
+  "code": [
+    {
+      "id": 1,
+      "title": "A Name on the Ticket",
+      "scenario": "A Cairo Metro ticket screen can display the passenger's name saved for a trip.",
+      "task": "Create a variable called name and store \"Mariam\" in it. Print name.",
+      "expectedOutput": "Mariam",
+      "hint": "A variable is like a labeled box: you put a value inside it with =. Then ask print() to show what's inside the box.",
+      "starter": "# Write your code here\n"
+    },
+    {
+      "id": 2,
+      "title": "Carrefour Receipt",
+      "scenario": "At Carrefour, an item costs 30 EGP and the receipt adds a 5 EGP bag charge.",
+      "task": "Create price = 30. Add 5 to price, store the result in total, and print total.",
+      "expectedOutput": "35",
+      "hint": "Python can do math just like a calculator. Do the addition first and save the answer in a new variable, then print that new variable (not price).",
+      "starter": "# Write your code here\n"
+    },
+    {
+      "id": 3,
+      "title": "Quiz Results",
+      "scenario": "Youssef keeps his three quiz marks in a list and wants to check his second result.",
+      "task": "Create marks = [70, 85, 90]. Store the second mark in mark and print mark.",
+      "expectedOutput": "85",
+      "hint": "Every item in a list has a position number, and the counting starts from 0, not 1. So think: which position number does the second item have? Put that number inside square brackets [ ] after the list name.",
+      "starter": "# Write your code here\n"
+    },
+    {
+      "id": 4,
+      "title": "Account Eligibility",
+      "scenario": "A sample Banque Misr account form checks whether an applicant has reached the minimum age of 18.",
+      "task": "Create age = 18. Check whether age is at least 18; print \"Eligible\" if true, or \"Ask a guardian\" otherwise.",
+      "expectedOutput": "Eligible",
+      "hint": "Think of it as a question with two possible answers: \"Is the age at least 18?\" If yes, do one thing; if not, do another. Ask yourself: does \"at least 18\" include 18 itself? Choose your comparison sign carefully, and remember the indentation after the colon.",
+      "starter": "# Write your code here\n"
+    },
+    {
+      "id": 5,
+      "title": "Student Profile",
+      "scenario": "At Cairo University, a student profile can store a student's city so it can be displayed when needed.",
+      "task": "Create a dictionary called student with \"name\": \"Laila\" and \"city\": \"Aswan\". Read the value under \"city\" and print it.",
+      "expectedOutput": "Aswan",
+      "hint": "A dictionary is like a phone contacts list: you look something up by its label (the key), not by its position. Which label holds the information you want? Use that label inside square brackets after the dictionary name.",
+      "starter": "# Write your code here\n"
+    }
+  ]
+}

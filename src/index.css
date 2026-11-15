@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* GDG 8 strictly allowed palette colors */
+  --color-primary-blue: #1A73E8;
+  --color-dark-blue: #113285;
+  --color-red: #EA4335;
+  --color-yellow: #FBBC04;
+  --color-green: #34A853;
+  --color-light-blue: #8AB4F8;
+  --color-dark-gray: #202124;
+  --color-white: #FFFFFF;
+
+  /* Tints & opacities of the 8 colors */
+  --color-primary-hover: rgba(26, 115, 232, 0.9);
+  --color-primary-light: rgba(26, 115, 232, 0.12);
+  --color-primary-tint: rgba(26, 115, 232, 0.06);
+
+  --color-dark-blue-light: rgba(17, 50, 133, 0.12);
+
+  --color-red-light: rgba(234, 67, 53, 0.12);
+  --color-red-tint: rgba(234, 67, 53, 0.06);
+
+  --color-yellow-light: rgba(251, 188, 4, 0.18);
+  --color-yellow-tint: rgba(251, 188, 4, 0.08);
+
+  --color-green-light: rgba(52, 168, 83, 0.12);
+  --color-green-tint: rgba(52, 168, 83, 0.06);
+
+  /* Light blue soft backgrounds */
+  --color-light-blue-10: rgba(138, 180, 248, 0.10);
+  --color-light-blue-15: rgba(138, 180, 248, 0.15);
+  --color-light-blue-20: rgba(138, 180, 248, 0.20);
+  --color-light-blue-30: rgba(138, 180, 248, 0.30);
+
+  /* Dark gray tints */
+  --color-dark-gray-8: rgba(32, 33, 36, 0.08);
+  --color-dark-gray-12: rgba(32, 33, 36, 0.12);
+  --color-dark-gray-20: rgba(32, 33, 36, 0.20);
+  --color-dark-gray-40: rgba(32, 33, 36, 0.40);
+  --color-dark-gray-55: rgba(32, 33, 36, 0.55);
+  --color-dark-gray-60: rgba(32, 33, 36, 0.60);
+  --color-dark-gray-75: rgba(32, 33, 36, 0.75);
+}
+
+/* Base custom resets adhering strictly to the palette */
+body {
+  color: var(--color-dark-gray);
+  background-color: var(--color-white);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom scrollbar using only palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-gray-8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-gray-20);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-gray-40);
+}
+
+/* Focus styles strictly using Primary Blue */
+:focus-visible {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}

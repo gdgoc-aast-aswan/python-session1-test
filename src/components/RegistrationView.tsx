@@ -166,9 +166,6 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
                 className="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-dark-gray-20 bg-white text-dark-gray placeholder-dark-gray-40 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all disabled:opacity-60"
               />
             </div>
-            <p className="text-[11px] text-dark-gray-55 mt-1">
-              Ensure this is your accurate university ID. Only one submission is permitted per ID.
-            </p>
           </div>
 
           <div className="pt-2">

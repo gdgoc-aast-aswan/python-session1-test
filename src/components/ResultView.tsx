@@ -151,7 +151,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, examData }) => {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-dark-blue">
-                      Question {item.id} {qDetails?.topic ? `• ${qDetails.topic}` : ''}
+                      Question {item.id}
                     </span>
 
                     <span

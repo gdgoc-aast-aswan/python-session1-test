@@ -101,7 +101,7 @@ export const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({
                   key={q.id}
                   onClick={() => onSelectQuestion(idx)}
                   className={btnClasses}
-                  title={`MCQ ${q.id} - ${q.topic}`}
+                  title={`MCQ ${q.id}`}
                   aria-label={`Jump to question ${idx + 1}`}
                 >
                   {q.id}

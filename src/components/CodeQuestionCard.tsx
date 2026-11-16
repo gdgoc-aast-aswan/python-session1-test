@@ -64,14 +64,11 @@ export const CodeQuestionCard: React.FC<CodeQuestionCardProps> = ({
           </span>
           <span className="text-xs font-semibold text-dark-gray-60">• 1 Point</span>
         </div>
-
-        <h3 className="text-xs font-bold text-dark-blue bg-white border border-dark-gray-12 px-3 py-1 rounded-md">
-          {question.title}
-        </h3>
       </div>
 
       {/* Scenario & Task Description */}
       <div className="space-y-3">
+        <h3 className="text-base font-bold text-dark-blue">{question.title}</h3>
         <div className="p-3.5 rounded-xl bg-light-blue-10 border border-light-blue-20 text-xs sm:text-sm text-dark-gray leading-relaxed">
           <span className="font-bold text-dark-blue block mb-1">Scenario:</span>
           {question.scenario}

@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ session }) => {
       <div className="max-w-5xl mx-auto px-4 py-3 sm:px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img
-            src={`${cleanBase}logo.png`}
+            src={`${cleanBase}Favicon.jpeg`}
             alt="GDGoC AAST Aswan Logo"
             className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-dark-gray-12 shadow-soft"
           />

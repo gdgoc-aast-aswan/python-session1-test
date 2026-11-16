@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Code2, Award, Clock, ShieldAlert, ArrowRight } from 'lucide-react';
+import { BookOpen, Code2, Clock, ArrowRight } from 'lucide-react';
 import { ExamMeta } from '../types/exam';
 
 interface WelcomeViewProps {
@@ -37,7 +37,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ meta, onStartClick }) 
             {meta.event}
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-dark-blue tracking-tight">
-            {meta.title}
+            Python From Zero – Session 1 Test
           </h1>
           <p className="mt-2 text-sm sm:text-base text-dark-gray-75 font-normal">
             Welcome! Test your foundational Python skills through interactive trace questions and live coding challenges.
@@ -47,56 +47,39 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ meta, onStartClick }) 
         {/* Instructions Grid */}
         <div className="bg-light-blue-10 rounded-xl p-5 border border-light-blue-20 mb-8">
           <h2 className="text-sm font-bold uppercase tracking-wider text-dark-blue mb-4 flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-primary" /> Exam Instructions & Overview
+            <BookOpen className="w-4 h-4 text-primary" /> TEST INSTRUCTIONS & OVERVIEW
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex items-start gap-3 bg-white p-3 rounded-lg border border-dark-gray-8">
-              <div className="p-2 rounded-md bg-light-blue-15 text-primary">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="flex items-start gap-3 bg-white p-3.5 rounded-lg border border-dark-gray-8">
+              <div className="p-2 rounded-md bg-light-blue-15 text-primary flex-shrink-0">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-sm font-bold text-dark-blue">15 Multiple Choice</p>
-                <p className="text-xs text-dark-gray-60">Trace execution, types, and logic</p>
+                <p className="text-xs text-dark-gray-60 mt-0.5">Trace execution, types, and logic</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 bg-white p-3 rounded-lg border border-dark-gray-8">
-              <div className="p-2 rounded-md bg-light-blue-15 text-primary">
+            <div className="flex items-start gap-3 bg-white p-3.5 rounded-lg border border-dark-gray-8">
+              <div className="p-2 rounded-md bg-light-blue-15 text-primary flex-shrink-0">
                 <Code2 className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-sm font-bold text-dark-blue">5 Coding Questions</p>
-                <p className="text-xs text-dark-gray-60">Real browser Python environment</p>
+                <p className="text-xs text-dark-gray-60 mt-0.5">Real browser Python environment</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 bg-white p-3 rounded-lg border border-dark-gray-8">
-              <div className="p-2 rounded-md bg-light-blue-15 text-green">
-                <Award className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-dark-blue">{meta.totalPoints} Points Total</p>
-                <p className="text-xs text-dark-gray-60">{meta.pointsPerQuestion} point for each question</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 bg-white p-3 rounded-lg border border-dark-gray-8">
-              <div className="p-2 rounded-md bg-light-blue-15 text-yellow">
+            <div className="flex items-start gap-3 bg-white p-3.5 rounded-lg border border-dark-gray-8">
+              <div className="p-2 rounded-md bg-light-blue-15 text-yellow flex-shrink-0">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-sm font-bold text-dark-blue">No Time Limit</p>
-                <p className="text-xs text-dark-gray-60">Take your time and verify output</p>
+                <p className="text-xs text-dark-gray-60 mt-0.5">Take your time and verify output</p>
               </div>
             </div>
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-light-blue-20 flex items-center gap-2.5 text-xs text-dark-gray-75">
-            <ShieldAlert className="w-4 h-4 text-primary flex-shrink-0" />
-            <span>
-              <strong>One attempt per Registration ID:</strong> Each ID can only submit once. Your progress is saved automatically if you refresh.
-            </span>
           </div>
         </div>
 
@@ -104,9 +87,9 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ meta, onStartClick }) 
         <div className="text-center">
           <button
             onClick={onStartClick}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white bg-primary hover:bg-primary-hover shadow-soft transition-all transform active:scale-[0.99] text-base"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white bg-primary hover:bg-primary-hover shadow-soft transition-all transform active:scale-[0.99] text-base cursor-pointer"
           >
-            <span>Start Exam</span>
+            <span>Start Test</span>
             <ArrowRight className="w-5 h-5" />
           </button>
         </div>

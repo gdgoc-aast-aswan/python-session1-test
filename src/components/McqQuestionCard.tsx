@@ -31,10 +31,6 @@ export const McqQuestionCard: React.FC<McqQuestionCardProps> = ({
             • 1 Point
           </span>
         </div>
-
-        <span className="text-xs font-medium text-dark-blue bg-white border border-dark-gray-12 px-2.5 py-0.5 rounded-md">
-          {question.topic}
-        </span>
       </div>
 
       {/* Question Prompt */}
@@ -45,12 +41,11 @@ export const McqQuestionCard: React.FC<McqQuestionCardProps> = ({
       {/* Optional Python Code Snippet */}
       {question.code && question.code.trim() !== '' && (
         <div className="mb-6 rounded-xl border border-dark-gray-12 bg-light-blue-10 overflow-hidden shadow-soft">
-          <div className="flex items-center justify-between px-3.5 py-1.5 bg-white border-b border-dark-gray-8 text-[11px] font-semibold text-dark-gray-60">
+          <div className="flex items-center px-3.5 py-1.5 bg-white border-b border-dark-gray-8 text-[11px] font-semibold text-dark-gray-60">
             <span className="flex items-center gap-1.5 text-primary">
               <Terminal className="w-3.5 h-3.5" />
               Python 3 Snippet
             </span>
-            <span className="text-dark-gray-40 font-mono">Trace</span>
           </div>
           <div className="p-3.5 sm:p-4 overflow-x-auto">
             <pre className="font-mono text-xs sm:text-sm text-dark-gray leading-relaxed whitespace-pre">

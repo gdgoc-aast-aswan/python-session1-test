@@ -25,13 +25,18 @@ Production-ready, mobile-first exam web application for university students taki
 
 ### 2. Deploying the Apps Script Web App
 
-1. In the Apps Script editor, click **Deploy > New deployment**.
+1. In the Apps Script editor, click **Deploy > New deployment** (or **Deploy > Manage deployments > Edit > New version** if updating).
 2. Click the gear icon next to "Select type" and choose **Web app**.
 3. Configure the settings:
-   - **Description**: `Session 1 Exam API v1`
+   - **Description**: `Session 1 Exam API v2 (Hardened for Concurrency)`
    - **Execute as**: **Me (your Google account)**
    - **Who has access**: **Anyone** *(Crucial: must be "Anyone" so university students do not encounter Google sign-in)*
 4. Click **Deploy**, then copy the generated **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+
+> ⚠️ **IMPORTANT FOR UPDATES & EXAM DAY**:
+> - Whenever `apps-script/Code.gs` is modified, you **MUST** deploy a **New Version** (`Deploy > Manage deployments > Edit > Version: New version > Deploy`). Google Apps Script web apps do NOT serve changes to `Code.gs` until a new version is explicitly published!
+> - Run the `setup()` function from the Apps Script editor once after updating `Code.gs`. It is safe to re-run on existing spreadsheets: it ensures all 9 columns and applies whole-column Plain Text (`@`) formatting.
+> - Ensure all old test rows (e.g. from `selfTest` or load tests) are cleared from `Attempts` and `Results` before students begin the real exam. Run `cleanupLoadTest()` from `apps-script/LoadTestCleanup.gs` or manually remove test rows.
 
 ### 3. Local Configuration & Environment
 

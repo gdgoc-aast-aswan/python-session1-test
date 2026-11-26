@@ -145,6 +145,39 @@ class PyodideService {
   }
 
   /**
+   * Wait up to timeoutMs for Pyodide worker to reach 'ready' status.
+   * If uninitialized, triggers initialization.
+   */
+  public async waitForReady(timeoutMs: number = 60000): Promise<boolean> {
+    if (this.status === 'ready') return true;
+    if (this.status === 'uninitialized') {
+      this.init();
+    }
+    if (this.status === 'error') return false;
+
+    return new Promise<boolean>((resolve) => {
+      let resolved = false;
+      const timer = setTimeout(() => {
+        if (!resolved) {
+          resolved = true;
+          resolve(this.status === 'ready');
+        }
+      }, timeoutMs);
+
+      const unsubscribe = this.subscribe((status) => {
+        if (status === 'ready' || status === 'error') {
+          if (!resolved) {
+            resolved = true;
+            clearTimeout(timer);
+            unsubscribe();
+            resolve(status === 'ready');
+          }
+        }
+      });
+    });
+  }
+
+  /**
    * Run Python code in worker with a strict 5-second timeout.
    * If exceeded, terminates worker, reports timeout error, and respawns a fresh worker.
    */

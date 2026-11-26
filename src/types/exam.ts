@@ -82,6 +82,7 @@ export interface ExamResultResponse {
   codeScore: number;
   total: number;
   review?: SubmissionReview;
+  replayed?: boolean;
   reason?: string;
   message?: string;
 }

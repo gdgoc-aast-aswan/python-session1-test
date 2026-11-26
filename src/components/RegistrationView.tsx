@@ -13,12 +13,15 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
   const [fullName, setFullName] = useState('');
   const [regId, setRegId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [retryStatus, setRetryStatus] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isDuplicate, setIsDuplicate] = useState(false);
   const [canRetry, setCanRetry] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
     const trimmedName = fullName.trim();
     const trimmedId = regId.trim();
 
@@ -29,11 +32,26 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
 
     setIsLoading(true);
     setErrorMessage(null);
+    setRetryStatus(null);
     setIsDuplicate(false);
     setCanRetry(false);
 
+    // C1: Generate clientNonce with crypto.randomUUID(), store in localStorage BEFORE sending, reuse on retry
+    let clientNonce = localStorage.getItem('gdgoc_reg_nonce');
+    const storedRegId = localStorage.getItem('gdgoc_reg_nonce_id');
+    if (!clientNonce || storedRegId !== trimmedId) {
+      clientNonce = crypto.randomUUID();
+      localStorage.setItem('gdgoc_reg_nonce', clientNonce);
+      localStorage.setItem('gdgoc_reg_nonce_id', trimmedId);
+    }
+
     try {
-      const response = await startExamSession(trimmedName, trimmedId);
+      const response = await startExamSession(
+        trimmedName,
+        trimmedId,
+        clientNonce,
+        (status) => setRetryStatus(status)
+      );
 
       if (!response.ok) {
         if (response.reason === 'DUPLICATE') {
@@ -45,12 +63,17 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
           setErrorMessage(response.message || 'Unable to register session. Please check with an organizer.');
         }
         setIsLoading(false);
+        setRetryStatus(null);
         return;
       }
 
       if (!response.token) {
         throw new Error('No session token received from the server.');
       }
+
+      // Successful registration: clear pending registration nonce
+      localStorage.removeItem('gdgoc_reg_nonce');
+      localStorage.removeItem('gdgoc_reg_nonce_id');
 
       const session: StudentSession = {
         name: trimmedName,
@@ -66,11 +89,15 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
       if (err.message === 'MISSING_SCRIPT_URL') {
         setErrorMessage('Exam server URL is not configured. Please contact the exam administrator.');
       } else {
-        setErrorMessage('Unable to connect to the exam server. Please check your internet connection and retry.');
+        setErrorMessage(
+          err.message ||
+            'Unable to connect to the exam server. Please check your internet connection and retry.'
+        );
         setCanRetry(true);
       }
     } finally {
       setIsLoading(false);
+      setRetryStatus(null);
     }
   };
 
@@ -112,7 +139,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
               {canRetry && (
                 <button
                   type="button"
-                  onClick={handleSubmit}
+                  onClick={() => handleSubmit()}
                   className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-red text-red font-semibold hover:bg-red-tint text-xs"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -177,7 +204,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({ onSuccess, o
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Verifying Session...</span>
+                  <span className="truncate">{retryStatus || 'Verifying Session...'}</span>
                 </>
               ) : (
                 <span>Continue to Exam</span>

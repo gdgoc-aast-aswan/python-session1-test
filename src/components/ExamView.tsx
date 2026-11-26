@@ -16,7 +16,11 @@ import { ChevronLeft, ChevronRight, Send, Loader2 } from 'lucide-react';
 interface ExamViewProps {
   examData: ExamData;
   session: StudentSession;
-  onSubmitExam: (mcq: McqAnswers, code: CodeAnswers) => Promise<void>;
+  onSubmitExam: (
+    mcq: McqAnswers,
+    code: CodeAnswers,
+    onStatusUpdate?: (status: string) => void
+  ) => Promise<void>;
   isSubmitting: boolean;
 }
 
@@ -141,6 +145,12 @@ export const ExamView: React.FC<ExamViewProps> = ({
     const updatedCodeAnswers: CodeAnswers = { ...codeAnswers };
 
     try {
+      // C6: If Pyodide is still loading, wait up to 60s with visible message
+      if (pyodideManager.getStatus() !== 'ready') {
+        setFinalRunProgress('Preparing code runner…');
+        await pyodideManager.waitForReady(60000);
+      }
+
       for (let i = 0; i < code.length; i++) {
         const q = code[i];
         setFinalRunProgress(`Running Code Question ${q.id} of ${code.length}...`);
@@ -166,7 +176,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
       StorageService.setCodeAnswers(updatedCodeAnswers);
 
       setFinalRunProgress('Transmitting submission to server...');
-      await onSubmitExam(mcqAnswers, updatedCodeAnswers);
+      await onSubmitExam(mcqAnswers, updatedCodeAnswers, (status) => {
+        setFinalRunProgress(status);
+      });
     } catch (e) {
       console.error('Final submission run failed:', e);
     } finally {

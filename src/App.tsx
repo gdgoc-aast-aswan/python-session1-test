@@ -48,13 +48,31 @@ export const App: React.FC = () => {
               setSession(savedSession);
               setStep('exam');
             } else if (verify.reason === 'SUBMITTED') {
+              // C5: If a pending submit payload + token exist in localStorage and resume says SUBMITTED,
+              // call submit again with the stored payload to recover the replayed result
+              const pending = StorageService.getPendingSubmission() as any;
+              if (pending && pending.session && pending.session.token === savedSession.token) {
+                try {
+                  const replayRes = await submitExamAnswers(
+                    savedSession,
+                    pending.mcqAnswers || {},
+                    pending.codeAnswers || {}
+                  );
+                  if (replayRes.ok) {
+                    StorageService.setResult(replayRes);
+                    StorageService.clearAnswersAndSession();
+                    setStep('result');
+                    return;
+                  }
+                } catch (replayErr) {
+                  console.warn('Could not recover replayed submission result:', replayErr);
+                }
+              }
               setInitError(
-                'This Registration ID has already been used. Each student can take the exam once. Contact the organizers if this is a mistake.'
+                'This Registration ID has already been submitted. Contact the organizers if this is an error.'
               );
-              StorageService.clearAnswersAndSession();
             } else {
               setInitError('Session expired or opened on another browser. Please register again.');
-              StorageService.clearAnswersAndSession();
             }
           } catch (e) {
             // Server unreachable: allow student to continue saved exam locally without losing work
@@ -83,7 +101,11 @@ export const App: React.FC = () => {
     setStep('exam');
   };
 
-  const handleSubmitExam = async (mcqAnswers: McqAnswers, codeAnswers: CodeAnswers) => {
+  const handleSubmitExam = async (
+    mcqAnswers: McqAnswers,
+    codeAnswers: CodeAnswers,
+    onStatusUpdate?: (status: string) => void
+  ) => {
     if (!session || isSubmitting) return;
 
     setIsSubmitting(true);
@@ -99,17 +121,23 @@ export const App: React.FC = () => {
     StorageService.setPendingSubmission(pendingPayload);
 
     try {
-      const response = await submitExamAnswers(session, mcqAnswers, codeAnswers);
+      const response = await submitExamAnswers(
+        session,
+        mcqAnswers,
+        codeAnswers,
+        6,
+        onStatusUpdate
+      );
       if (response.ok) {
         // Store result for results view
         StorageService.setResult(response);
-        // Clear saved answers, in-progress code, and token from localStorage as required
+        // Clear saved answers, in-progress code, and token from localStorage ONLY after successful result
         StorageService.clearAnswersAndSession();
         setStep('result');
       } else {
         if (response.reason === 'SUBMITTED') {
           setSubmissionError('This exam has already been submitted.');
-          StorageService.clearAnswersAndSession();
+          // Do NOT clear answers on failure!
         } else {
           setSubmissionError(response.message || 'Submission could not be recorded by the server.');
         }
